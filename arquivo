@@ -1,0 +1,78 @@
+import discord
+from discord.ext import commands
+import pandas
+import pyautogui
+import os
+import random
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='#', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Estamos logados como {bot.user}')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Olá! eu sou um bot, o {bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+
+@bot.group()
+async def legal(ctx):
+    """Says if a user is cool.
+
+    In reality this just checks if a subcommand is being invoked.
+    """
+    if ctx.invoked_subcommand is None:
+        await ctx.send(f'{ctx.subcommand_passed} não é legal')
+
+@legal.command(name='Guilherme')
+async def _bot(ctx):
+    await ctx.send('Sim, Guilherme é legal')
+    
+@bot.command()
+async def repita(ctx, times: int, content='repeating...'):
+    """Repeats a message multiple times."""
+    for i in range(times):
+        await ctx.send(content)
+@bot.command()
+async def mem(ctx):
+    img_name = random.choice(os.listdir('images'))
+    with open(f'images/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+    await ctx.send(file=picture)
+
+@bot.command()
+async def add(ctx, nome: str):
+    kjk= await ctx.message.attachments[0].read()
+    with open(f'images/{nome}.png', 'wb') as arquivo:
+        arquivo.write(kjk)
+@bot.command()
+async def natureza(ctx):
+    txtxtxtxt= """Pequenas atitudes, grande impacto
+    Salvar o meio ambiente começa nas escolhas diárias de cada pessoa. A água que chega às torneiras, o ar que respiramos e o solo que sustenta a vida dependem do cuidado coletivo.
+    No dia a dia, medidas simples fazem diferença:
+    • Cuide da água: feche a torneira ao escovar os dentes e evite lavar calçadas com mangueira, algo ainda mais importante no clima quente do Rio Grande do Norte.
+    • Descarte o lixo corretamente: não jogue resíduos em ruas, terrenos ou cursos d'água, e separe recicláveis sempre que possível.
+    • Reduza o desperdício: evite plásticos descartáveis, reaproveite materiais e diminua o desperdício de alimentos.
+    • Proteja o verde: plante e cuide de árvores nativas da região para dar sombra, proteger o solo e abrigar a fauna local.
+    Cada atitude em casa, na escola ou no bairro soma na proteção do planeta. Para aprofundar dicas práticas do dia a dia, veja o arquivo da mensagem!
+    Envie essa menssagem para 10 contatos diferente ou se não o capitão planeta vai te chamar de sujo!kkkkk"""
+    await ctx.send(txtxtxtxt)
+
+
+
+
+
+
+
+
+
+
+
+bot.run("")
